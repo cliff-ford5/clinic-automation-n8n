@@ -1,0 +1,11 @@
+{
+  "name": "n8n-demos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio automation demos built with n8n (Lunti Dental Studio, a fictional clinic).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node scripts/build-workflows.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  }
+}

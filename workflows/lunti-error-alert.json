@@ -1,0 +1,94 @@
+{
+  "id": "luntiErrorAlert0",
+  "name": "Lunti — Error alert",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Manila"
+  },
+  "nodes": [
+    {
+      "id": "98f7fe09-d253-4b59-af67-044c86e12790",
+      "name": "When a Lunti workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1a63fca8-5e23-4588-a1fc-0776b9886128",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3689e9e4-213c-464b-abcc-8f99f5e8a6fa",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Fill in your own addresses and sheet URL after importing (docs/setup.md, step 5)."
+    },
+    {
+      "id": "e353ad9c-7e5e-4fa9-a26c-dc0d35632771",
+      "name": "Email the owner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Settings').first().json.ownerEmail }}",
+        "subject": "={{ 'Automation failed: ' + $('When a Lunti workflow fails').first().json.workflow.name }}",
+        "emailType": "html",
+        "message": "=<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1f2a27\">\n<p><strong>{{ $('When a Lunti workflow fails').first().json.workflow.name }}</strong> stopped at <strong>{{ $('When a Lunti workflow fails').first().json.execution.lastNodeExecuted }}</strong>.</p>\n<p>Error: {{ $('When a Lunti workflow fails').first().json.execution.error.message }}</p>\n<p><a href=\"{{ $('When a Lunti workflow fails').first().json.execution.url }}\">Open the failed run in n8n</a></p>\n<p style=\"color:#5b6662;font-size:13px\">If it mentions Google sign-in, reconnect the Google credentials in n8n (demo logins expire every 7 days).</p>\n</div>",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Lunti Dental Studio (demo)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When a Lunti workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,445 @@
+{
+  "id": "luntiNewInquiry0",
+  "name": "Lunti — New inquiry",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Manila",
+    "errorWorkflow": "luntiErrorAlert0",
+    "saveManualExecutions": true
+  },
+  "nodes": [
+    {
+      "id": "9f598240-23f2-4d58-a961-f003fcf17697",
+      "name": "Inquiry form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Lunti Dental Studio",
+        "formDescription": "Send us an inquiry. We reply within clinic hours. We use your details only to answer this inquiry. (Demo: a fictional clinic; please use made-up details.)",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "placeholder": "Your full name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "fieldType": "email",
+              "placeholder": "you@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone (optional)",
+              "fieldName": "phone",
+              "fieldType": "text",
+              "placeholder": "0917 000 0000"
+            },
+            {
+              "fieldLabel": "Service",
+              "fieldName": "service",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Check-up & cleaning"
+                  },
+                  {
+                    "option": "Fillings"
+                  },
+                  {
+                    "option": "Braces & aligners"
+                  },
+                  {
+                    "option": "Teeth whitening"
+                  },
+                  {
+                    "option": "Dental implants"
+                  },
+                  {
+                    "option": "Kids' dentistry"
+                  },
+                  {
+                    "option": "Something else"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Preferred day",
+              "fieldName": "preferredDay",
+              "fieldType": "radio",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Weekday morning"
+                  },
+                  {
+                    "option": "Weekday afternoon"
+                  },
+                  {
+                    "option": "Saturday"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldName": "message",
+              "fieldType": "textarea",
+              "placeholder": "How can we help?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Consent",
+              "fieldName": "consent",
+              "fieldType": "checkbox",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "I agree that Lunti Dental Studio may use these details to reply to my inquiry."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send inquiry",
+          "path": "lunti-inquiry",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thank you! Check your email for your reference number. We reply within clinic hours."
+            }
+          },
+          "customCss": ":root {\n  --font-family: Arial, Helvetica, sans-serif;\n  --color-background: #faf7f2;\n  --color-card-border: #dfe5e1;\n  --color-card-shadow: rgba(47, 93, 80, 0.08);\n  --color-header: #1f2a27;\n  --color-header-subtext: #5b6662;\n  --color-label: #1f2a27;\n  --color-focus-border: #2f5d50;\n  --color-submit-btn-bg: #2f5d50;\n  --color-submit-btn-text: #ffffff;\n  --color-required: #8a6a43;\n  --color-link: #2f5d50;\n  --border-radius-card: 20px;\n  --border-radius-input: 12px;\n}\ntextarea, input, select { font-family: var(--font-family); }"
+        }
+      },
+      "webhookId": "9b0e27c7-5945-41d2-a904-1b97a5610582"
+    },
+    {
+      "id": "076c3dff-ab35-436e-adda-251dc51e4eef",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aaf7aafe-5121-4177-a32b-e23d9e6b97d0",
+              "name": "clinicEmail",
+              "value": "clinic@example.com",
+              "type": "string"
+            },
+            {
+              "id": "0b2e29df-4d8f-41e3-a43c-74cc03f3a2eb",
+              "name": "sheetUrl",
+              "value": "https://docs.google.com/spreadsheets/d/PASTE_YOUR_SHEET_ID/edit#gid=0",
+              "type": "string"
+            },
+            {
+              "id": "3b960301-1fec-490c-a0a6-55713b5ed082",
+              "name": "hours",
+              "value": "Mon–Fri 9:00 AM – 6:00 PM, Sat 9:00 AM – 3:00 PM (sample hours)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Fill in your own addresses and sheet URL after importing (docs/setup.md, step 5)."
+    },
+    {
+      "id": "1adf9ea0-a0bb-4b9f-a994-cc4f0e8b6df5",
+      "name": "Read existing rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.sheetUrl }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.sheetUrl }}"
+        },
+        "filtersUI": {},
+        "options": {}
+      },
+      "alwaysOutputData": true,
+      "notes": "Only to find the highest reference number. Always outputs, so an empty sheet still works."
+    },
+    {
+      "id": "4228ab52-1738-4e6e-a412-70c35d45dced",
+      "name": "Tidy inquiry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Generated from code/tidy-inquiry.js by scripts/build-workflows.mjs. Edit that file (it has tests), not this node.\n/**\n * turns a raw form submission into a clean sheet row, the patient's\n * reply and the clinic's alert. Pure (no n8n globals), so it's unit-tested in tests/; the build script wraps it\n * for n8n's Code node.\n */\n\nconst TIME_ZONE = \"Asia/Manila\";\n\n/**\n * The form's fields: [field name, label]. n8n's Form Trigger (2.5+) keys answers by field name when one is set,\n * by label otherwise; both are accepted.\n */\nconst FIELD = {\n  name: [\"name\", \"Name\"],\n  email: [\"email\", \"Email\"],\n  phone: [\"phone\", \"Phone (optional)\"],\n  service: [\"service\", \"Service\"],\n  day: [\"preferredDay\", \"Preferred day\"],\n  message: [\"message\", \"Message\"],\n};\n\nconst pick = (form, keys) => keys.map((k) => form[k]).find((v) => v !== undefined && v !== null);\n\nconst clean = (value) => String(value ?? \"\").replace(/\\s+/g, \" \").trim();\n\n/** Philippine mobile numbers in one format, \"0917 123 4567\"; anything else is kept as typed (trimmed). */\nfunction formatPhone(raw) {\n  const text = clean(raw);\n  const digits = text.replace(/\\D/g, \"\");\n  const local = digits.startsWith(\"63\") && digits.length === 12 ? `0${digits.slice(2)}` : digits;\n  if (/^09\\d{9}$/.test(local)) return `${local.slice(0, 4)} ${local.slice(4, 7)} ${local.slice(7)}`;\n  return text;\n}\n\n/** \"2026-10-24 10:12\" in Manila time. */\nfunction manilaTimestamp(date) {\n  const parts = Object.fromEntries(\n    new Intl.DateTimeFormat(\"en-CA\", {\n      timeZone: TIME_ZONE,\n      year: \"numeric\",\n      month: \"2-digit\",\n      day: \"2-digit\",\n      hour: \"2-digit\",\n      minute: \"2-digit\",\n      hourCycle: \"h23\",\n    })\n      .formatToParts(date)\n      .map((p) => [p.type, p.value]),\n  );\n  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;\n}\n\n/** Next reference after the highest existing one (\"LUN-0007\" → \"LUN-0008\"), so deleted rows never cause duplicates. */\nfunction nextId(existingIds) {\n  const highest = existingIds.reduce((max, id) => {\n    const match = /^LUN-(\\d+)$/.exec(clean(id));\n    return match ? Math.max(max, Number(match[1])) : max;\n  }, 0);\n  return `LUN-${String(highest + 1).padStart(4, \"0\")}`;\n}\n\n/** Patient input goes into HTML emails: escape it. */\nfunction escapeHtml(text) {\n  return String(text).replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\n}\n\nconst PINE = \"#2f5d50\";\n\nfunction emailLayout(bodyHtml) {\n  return `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f2a27;max-width:560px\">\n<p style=\"font-family:Georgia,serif;font-size:20px;color:${PINE};margin:0 0 16px\">Lunti Dental Studio</p>\n${bodyHtml}\n<p style=\"margin-top:28px;font-size:12px;color:#5b6662\">Demo: Lunti Dental Studio is a fictional clinic, and this message was sent by a portfolio automation.</p>\n</div>`;\n}\n\n/**\n * @param {Record<string, unknown>} form  the n8n Form Trigger's output\n * @param {string[]} existingIds          IDs already in the sheet\n * @param {Date} now\n * @param {{ clinicEmail: string, sheetUrl: string, hours: string }} settings\n */\nfunction tidyInquiry(form, existingIds, now, settings) {\n  const row = {\n    ID: nextId(existingIds),\n    Received: manilaTimestamp(now),\n    Name: clean(pick(form, FIELD.name)),\n    Email: clean(pick(form, FIELD.email)).toLowerCase(),\n    Phone: formatPhone(pick(form, FIELD.phone)),\n    Service: clean(pick(form, FIELD.service)),\n    \"Preferred day\": clean(pick(form, FIELD.day)),\n    Message: String(pick(form, FIELD.message) ?? \"\").trim(),\n    Status: \"New\",\n  };\n  const firstName = row.Name.split(\" \")[0] || \"there\";\n  const message = escapeHtml(row.Message).replace(/\\n/g, \"<br>\");\n\n  const reply = {\n    to: row.Email,\n    subject: `We've received your inquiry (${row.ID})`,\n    html: emailLayout(`<p>Hi ${escapeHtml(firstName)},</p>\n<p>Thank you for contacting Lunti Dental Studio. We've received your inquiry about <strong>${escapeHtml(row.Service)}</strong> and will get back to you within clinic hours.</p>\n<p>Your reference: <strong>${row.ID}</strong></p>\n<p style=\"color:#5b6662\">Clinic hours: ${escapeHtml(settings.hours)}</p>`),\n  };\n\n  const details = [\n    [\"Reference\", row.ID],\n    [\"Received\", row.Received],\n    [\"Name\", row.Name],\n    [\"Email\", row.Email],\n    [\"Phone\", row.Phone || \"—\"],\n    [\"Service\", row.Service],\n    [\"Preferred day\", row[\"Preferred day\"]],\n  ]\n    .map(([k, v]) => `<tr><td style=\"padding:4px 12px 4px 0;color:#5b6662\">${k}</td><td style=\"padding:4px 0\">${escapeHtml(v)}</td></tr>`)\n    .join(\"\");\n  const alert = {\n    to: settings.clinicEmail,\n    subject: `New inquiry: ${row.Service} — ${row.Name} (${row.ID})`,\n    html: emailLayout(`<p><strong>New inquiry</strong></p>\n<table style=\"border-collapse:collapse\">${details}</table>\n<p style=\"margin-top:12px\"><strong>Message</strong><br>${message || \"—\"}</p>\n<p><a href=\"${escapeHtml(settings.sheetUrl)}\" style=\"color:${PINE}\">Open the inquiries sheet</a></p>`),\n  };\n\n  return { row, reply, alert };\n}\n\n// ---- n8n glue\nconst form = $('Inquiry form').first().json;\nconst settings = $('Settings').first().json;\nconst ids = $('Read existing rows').all().map((i) => i.json.ID).filter(Boolean);\nreturn [{ json: tidyInquiry(form, ids, new Date(), settings) }];"
+      }
+    },
+    {
+      "id": "8d058a55-c436-431f-acf3-eb432baa75de",
+      "name": "Log to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.sheetUrl }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.sheetUrl }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.row[\"ID\"] }}",
+            "Received": "={{ $json.row[\"Received\"] }}",
+            "Name": "={{ $json.row[\"Name\"] }}",
+            "Email": "={{ $json.row[\"Email\"] }}",
+            "Phone": "={{ $json.row[\"Phone\"] }}",
+            "Service": "={{ $json.row[\"Service\"] }}",
+            "Preferred day": "={{ $json.row[\"Preferred day\"] }}",
+            "Message": "={{ $json.row[\"Message\"] }}",
+            "Status": "={{ $json.row[\"Status\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred day",
+              "displayName": "Preferred day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6f1c4a2e-6194-4368-a09c-b728030f0005",
+      "name": "Reply to patient",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Tidy inquiry').first().json.reply.to }}",
+        "subject": "={{ $('Tidy inquiry').first().json.reply.subject }}",
+        "emailType": "html",
+        "message": "={{ $('Tidy inquiry').first().json.reply.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Lunti Dental Studio (demo)"
+        }
+      }
+    },
+    {
+      "id": "54d6e9cc-4975-43e0-a23e-079790bdc2d1",
+      "name": "Alert the clinic",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Tidy inquiry').first().json.alert.to }}",
+        "subject": "={{ $('Tidy inquiry').first().json.alert.subject }}",
+        "emailType": "html",
+        "message": "={{ $('Tidy inquiry').first().json.alert.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Lunti Dental Studio (demo)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Inquiry form": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read existing rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read existing rows": {
+      "main": [
+        [
+          {
+            "node": "Tidy inquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tidy inquiry": {
+      "main": [
+        [
+          {
+            "node": "Log to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to sheet": {
+      "main": [
+        [
+          {
+            "node": "Reply to patient",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert the clinic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "tags": []
+}

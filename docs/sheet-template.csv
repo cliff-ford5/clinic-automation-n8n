@@ -1,0 +1,6 @@
+ID,Received,Name,Email,Phone,Service,Preferred day,Message,Status
+LUN-0001,2026-10-23 09:15,Sample Ana R.,sample.ana@example.com,0917 000 0001,Check-up & cleaning,Weekday morning,First visit in a long time. Is a cleaning possible this week?,Replied
+LUN-0002,2026-10-23 11:40,Sample Ben T.,sample.ben@example.com,0917 000 0002,Braces & aligners,Saturday,How much do clear aligners cost compared to metal braces?,Replied
+LUN-0003,2026-10-23 14:05,Sample Carla M.,sample.carla@example.com,,Kids' dentistry,Weekday afternoon,My 5-year-old has never seen a dentist. Do you do gentle first visits?,New
+LUN-0004,2026-10-23 16:20,Sample Dan P.,sample.dan@example.com,0917 000 0004,Teeth whitening,Saturday,Does my HMO cover whitening?,New
+LUN-0005,2026-10-23 17:55,Sample Ella S.,sample.ella@example.com,0917 000 0005,Fillings,Weekday morning,A filling fell out yesterday. Can I come in soon?,New

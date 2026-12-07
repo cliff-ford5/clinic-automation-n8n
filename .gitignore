@@ -1,0 +1,3 @@
+node_modules/
+# Personal settings and personalised workflows (real email, sheet URL, credential ids): never committed.
+.local/
